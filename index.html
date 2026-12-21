@@ -170,19 +170,21 @@
     display: inline-block;
   }
 
+  /* ГАЛЕРЕЯ: один большой коллаж на всю ширину */
   .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.2rem;
-    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    margin-top: 1.5rem;
   }
   .art-card {
     background: #fff;
-    border-radius: 14px;
-    padding: 0.6rem;
+    border-radius: 16px;
+    padding: 0.8rem;
     border: 2px solid var(--ultimate-gray);
-    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.1);
+    box-shadow: 0 10px 26px rgba(15, 76, 129, 0.12);
     transition: transform 0.2s ease, border-color 0.2s ease;
+    cursor: zoom-in;
   }
   .art-card:hover {
     transform: translateY(-3px);
@@ -191,8 +193,47 @@
   .art-card img {
     width: 100%;
     height: auto;
+    max-height: 85vh;
+    object-fit: contain;
     border-radius: 10px;
     display: block;
+    margin: 0 auto;
+  }
+
+  /* ЛАЙТБОКС (полноэкранное открытие) */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 20, 35, 0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    cursor: zoom-out;
+  }
+  .lightbox.active {
+    display: flex;
+  }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    cursor: default;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 26px;
+    color: #fff;
+    font-size: 2.4rem;
+    line-height: 1;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    z-index: 10000;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
   }
 
   .donate {
@@ -313,13 +354,13 @@
 
   <section>
     <h2>Selected Works</h2>
-    <p>Surreal collages blending vintage imagery, crypto and finance symbols, and vivid floral color against cold winter tones.</p>
+    <p>Surreal collages blending vintage imagery, crypto and finance symbols, and vivid floral color against cold winter tones. Click any image to view it full screen.</p>
     <div class="gallery">
-      <div class="art-card"><img src="collage-1.png" alt="Helga Blue collage 1"></div>
-      <div class="art-card"><img src="collage-2.png" alt="Helga Blue collage 2"></div>
-      <div class="art-card"><img src="collage-3.png" alt="Helga Blue collage 3"></div>
-      <div class="art-card"><img src="collage-4.png" alt="Helga Blue collage 4"></div>
-      <div class="art-card"><img src="collage-5.png" alt="Helga Blue collage 5"></div>
+      <div class="art-card"><img src="collage-1.png" alt="Helga Blue collage 1" onclick="openLightbox(this.src)"></div>
+      <div class="art-card"><img src="collage-2.png" alt="Helga Blue collage 2" onclick="openLightbox(this.src)"></div>
+      <div class="art-card"><img src="collage-3.png" alt="Helga Blue collage 3" onclick="openLightbox(this.src)"></div>
+      <div class="art-card"><img src="collage-4.png" alt="Helga Blue collage 4" onclick="openLightbox(this.src)"></div>
+      <div class="art-card"><img src="collage-5.png" alt="Helga Blue collage 5" onclick="openLightbox(this.src)"></div>
     </div>
   </section>
 
@@ -345,7 +386,14 @@
   </footer>
 </div>
 
+<!-- Полноэкранный просмотр картинки -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+  <img id="lightbox-img" src="" alt="Expanded collage" onclick="event.stopPropagation()">
+</div>
+
 <script>
+  // Снег
   const snowContainer = document.getElementById('snow');
   for (let i = 0; i < 55; i++) {
     const flake = document.createElement('span');
@@ -359,6 +407,7 @@
     snowContainer.appendChild(flake);
   }
 
+  // Копирование кошелька
   function copyWallet() {
     const text = document.getElementById('wallet').innerText.trim();
     navigator.clipboard.writeText(text).then(() => {
@@ -368,6 +417,24 @@
       setTimeout(() => btn.innerText = old, 1800);
     });
   }
+
+  // Лайтбокс
+  function openLightbox(src) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightbox-img');
+    img.src = src;
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e) e.stopPropagation();
+    const lb = document.getElementById('lightbox');
+    lb.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
 </script>
 
 </body>
