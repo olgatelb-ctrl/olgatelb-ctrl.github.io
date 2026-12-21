@@ -3,53 +3,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helga Blue — Surreal Collage Art</title>
+<title>Helga Blue — Surreal Collage Art in Russian Winter</title>
 <style>
-  body { font-family: Georgia, serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; background: #fffaf7; }
-  h1, h2 { font-family: Arial, sans-serif; }
-  .hero { text-align: center; padding: 2rem 1rem; border-bottom: 1px solid #e5d8d0; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2rem 0; }
-  .gallery img { width: 100%; border-radius: 10px; display: block; }
-  .donate { background: #f8efe9; padding: 2rem; border-radius: 14px; margin-top: 2rem; }
-  code { background: #e8ddd6; padding: 0.3rem 0.5rem; border-radius: 5px; word-break: break-all; display: inline-block; }
-  .warning { color: #8a2c00; font-weight: bold; }
-  a { color: #b0442c; }
+  :root {
+    /* Base Pantone */
+    --cloud-dancer: #F0EEE9;
+    --mocha-mousse: #A47864;
+    --peach-fuzz: #F4C9A4;
+    --viva-magenta: #BB2649;
+    --very-peri: #5D6FD1;
+    --illuminating: #F5DF4D;
+    --ultimate-gray: #939597;
+    --classic-blue: #0F4C81;
+
+    /* Birds of a feather */
+    --amphibious: #3A5A4A;
+    --aqua-splash: #85CED1;
+    --diode-blue: #1E3A8A;
+    --willow: #8A8B5E;
+    --celtic-glow: #2E8B5A;
+    --feather-gray: #B8B4AA;
+    --polished-turquoise: #1E85E8;
+    --gold-flake: #C9A83C;
+
+    /* Pool party */
+    --racing-red: #8E1F2D;
+    --vibrant-orange: #FF7A1A;
+    --sparkling-grape: #6B3FA0;
+    --fruit-dove: #E0A8A8;
+    --jasmine-green: #89C637;
+    --baja-blue: #5A6FA8;
+    --summer-sun: #F7D62A;
+
+    /* Space */
+    --cosmic-sky: #B8B0D6;
+    --troposphere: #7A8296;
+    --galaxy-blue: #1B3A6B;
+    --striking-purple: #8A5A8A;
+    --virtual-pink: #E05A7A;
+    --moonlite-mauve: #E8C3D6;
+    --moonscape: #8A857E;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #1f242b;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(133, 206, 209, 0.28), transparent 35%),
+      radial-gradient(circle at 85% 15%, rgba(93, 111, 209, 0.18), transparent 35%),
+      radial-gradient(circle at 50% 80%, rgba(187, 38, 73, 0.10), transparent 40%),
+      linear-gradient(160deg, #F0EEE9 0%, #e6ecf2 45%, #d9e2ec 100%);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Падающий снег */
+  .snow {
+    position: fixed;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .snow span {
+    position: absolute;
+    top: -10px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px rgba(15, 76, 129, 0.35));
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+    100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Шапка */
+  .hero {
+    background: rgba(240, 238, 233, 0.88);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--classic-blue);
+    border-radius: 20px;
+    padding: 2.5rem 1.8rem;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(27, 58, 107, 0.14);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: linear-gradient(90deg,
+      var(--classic-blue),
+      var(--very-peri),
+      var(--viva-magenta),
+      var(--peach-fuzz),
+      var(--illuminating),
+      var(--aqua-splash),
+      var(--celtic-glow));
+  }
+
+  .hero h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 2.2rem;
+    margin: 0.4rem 0 0.6rem;
+    color: var(--classic-blue);
+    letter-spacing: 1px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--viva-magenta);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .goal {
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--racing-red);
+    margin: 0.8rem 0;
+  }
+
+  .hero p {
+    max-width: 720px;
+    margin: 0.8rem auto 0;
+    color: #2e3640;
+  }
+
+  /* Блоки */
+  section {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(6px);
+    border-radius: 18px;
+    padding: 1.8rem;
+    margin-top: 1.8rem;
+    border: 1px solid rgba(147, 149, 151, 0.35);
+    box-shadow: 0 10px 28px rgba(27, 58, 107, 0.08);
+  }
+
+  h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--classic-blue);
+    margin-top: 0;
+    border-bottom: 2px solid var(--peach-fuzz);
+    padding-bottom: 0.4rem;
+    display: inline-block;
+  }
+
+  /* Пантон-палитра "суровая зима + цветы" */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .swatch {
+    border-radius: 12px;
+    padding: 0.7rem;
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #fff;
+    min-height: 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    border: 2px solid rgba(255,255,255,0.7);
+  }
+  .swatch.dark-text { color: #1f242b; }
+
+  /* Галерея */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+  .art-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 0.6rem;
+    border: 2px solid var(--feather-gray);
+    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.1);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .art-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--viva-magenta);
+  }
+  .art-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* Донат-блок */
+  .donate {
+    background: linear-gradient(145deg, #F0EEE9, #e3edf5);
+    border: 2px solid var(--classic-blue);
+  }
+  .wallet-box {
+    background: #ffffff;
+    border: 2px dashed var(--very-peri);
+    border-radius: 14px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wallet-code {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.95rem;
+    word-break: break-all;
+    background: #f4f1ea;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--ultimate-gray);
+    color: #101820;
+    flex: 1 1 280px;
+  }
+  .btn {
+    font-family: Arial, sans-serif;
+    background: var(--classic-blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--viva-magenta); }
+
+  .qr {
+    text-align: center;
+    background: #fff;
+    padding: 0.6rem;
+    border-radius: 12px;
+    border: 1px solid var(--ultimate-gray);
+  }
+  .qr img {
+    display: block;
+    width: 150px;
+    height: 150px;
+  }
+  .qr span {
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    color: #555;
+  }
+
+  .warning {
+    color: var(--racing-red);
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--moonscape);
+    font-family: Arial, sans-serif;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.65rem; }
+    .wallet-box { flex-direction: column; align-items: stretch; }
+    .qr { margin: 0 auto; }
+  }
 </style>
 </head>
 <body>
 
-<section class="hero">
-  <h1>Helga Blue — Surreal Collage Art</h1>
-  <p><strong>Help Me Buy My Own Two-Room Apartment: A $100,000 Journey</strong></p>
-  <p>I’m Helga Blue, a collage artist exploring the intersection of finance, crypto, pop culture, and surreal desire. Every piece I create is a step toward my goal: my own two-room apartment. Your support brings me closer to home.</p>
-</section>
+<!-- Снег -->
+<div class="snow" id="snow"></div>
 
-<section>
-  <h2>About Helga Blue</h2>
-  <p>I’m Helga Blue — a collage artist, a curious explorer of crypto and AI, and someone who genuinely loves communicating with people. I enjoy exchanging ideas and turning complex emotions into visual art.</p>
-  <p>My goal is simple and deeply personal: I’m saving <strong>$100,000 to buy my own two-room apartment</strong>. Some might call it a basic dream, but for me it’s a conscious, sincere desire that comes from within.</p>
-  <p>Having my own home means I can finally create and get inspired calmly — without constant nerves or anxiety. It’s the foundation that allows me to travel, read, learn, and simply live in peace. Every piece of art I share and every donation brings me one step closer to that quiet, safe space.</p>
-</section>
+<div class="wrap">
 
-<section>
-  <h2>Selected Works</h2>
-  <div class="gallery">
-    <img src="collage-1.jpg" alt="Helga Blue collage 1">
-    <img src="collage-2.jpg" alt="Helga Blue collage 2">
-    <img src="collage-3.jpg" alt="Helga Blue collage 3">
-    <img src="collage-4.jpg" alt="Helga Blue collage 4">
-    <img src="collage-5.jpg" alt="Helga Blue collage 5">
-  </div>
-</section>
+  <header class="hero">
+    <span class="badge">Helga Blue • Russian Winter × Pantone Blooms</span>
+    <h1>Helga Blue — Surreal Collage Art</h1>
+    <div class="goal">Help Me Buy My Own Two-Room Apartment: A $100,000 Journey</div>
+    <p>
+      I’m Helga Blue, a collage artist exploring crypto, AI, human connection, and the contrast between harsh Russian winters and bright Pantone flowers blooming through the snow. Every piece I create brings me closer to my own home.
+    </p>
+  </header>
 
-<section class="donate">
-  <h2>Support Helga Blue</h2>
-  <p>You can send <strong>ETH</strong>, <strong>USDT (ERC-20)</strong>, or <strong>USDC (ERC-20)</strong> to my wallet:</p>
-  <p><code>0x9703fc5F0C0274740f251F30D7Ada155d1E597ff</code></p>
-  <p class="warning">⚠️ Please use the Ethereum (ERC-20) network only. Sending assets on another network may result in loss of funds.</p>
-  <p>You can also support me on Patreon:<br>
-  <a href="https://www.patreon.com/posts/leo-season-sun-140262189" target="_blank">Patreon — Helga Blue</a></p>
-</section>
+  <section>
+    <h2>About Me &amp; My Sincere Dream</h2>
+    <p>
+      I’m Helga Blue. I study crypto and neural networks (AI), and I genuinely love communicating with people. Every day I try to develop, learn, share ideas, and turn my inner feelings into surreal collages.
+    </p>
+    <p>
+      Some might say my dream is banal, but it is a deeply conscious and sincere desire coming from inside me: <strong>I want to save $100,000 to buy my own two-room apartment</strong>. I deeply crave having my own home — a calm, safe place where I can create and get inspired without constant nerves or anxiety, travel, simply read a book, and live in peace.
+    </p>
+    <p>
+      Right now I’m doing everything I can to grow and move toward this goal. If you enjoy my art or feel resonance with my journey, any direct crypto support brings me closer to that quiet home.
+    </p>
+  </section>
+
+  <section>
+    <h2>Winter Snow × Pantone Floral Palette</h2>
+    <p>Harsh frost outside, vivid Pantone colors inside — the visual language of my collages:</p>
+    <div class="palette-grid">
+      <div class="swatch dark-text" style="background:#F0EEE9;">11-4201<br>Cloud Dancer<br>#F0EEE9</div>
+      <div class="swatch" style="background:#939597;">17-5104<br>Ultimate Gray<br>#939597</div>
+      <div class="swatch" style="background:#0F4C81;">19-4052<br>Classic Blue<br>#0F4C81</div>
+      <div class="swatch" style="background:#5D6FD1;">17-3938<br>Very Peri<br>#5D6FD1</div>
+      <div class="swatch" style="background:#BB2649;">18-1750<br>Viva Magenta<br>#BB2649</div>
+      <div class="swatch" style="background:#85CED1;">14-4812<br>Aqua Splash<br>#85CED1</div>
+      <div class="swatch dark-text" style="background:#F4C9A4;">13-1023<br>Peach Fuzz<br>#F4C9A4</div>
+      <div class="swatch dark-text" style="background:#F5DF4D;">13-0647<br>Illuminating<br>#F5DF4D</div>
+      <div class="swatch dark-text" style="background:#A47864;">17-1230<br>Mocha Mousse<br>#A47864</div>
+      <div class="swatch" style="background:#E05A7A;">18-1856<br>Virtual Pink<br>#E05A7A</div>
+      <div class="swatch" style="background:#3A5A4A;">20-0178<br>Amphibious<br>#3A5A4A</div>
+      <div class="swatch" style="background:#6B3FA0;">19-3336<br>Sparkling Grape<br>#6B3FA0</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected Works</h2>
+    <p>Surreal collages: vintage pin-ups, finance and crypto symbols, winter cold and hot floral color.</p>
+    <div class="gallery">
+      <div class="art-card"><img src="collage-1.jpg" alt="Helga Blue collage 1"></div>
+      <div class="art-card"><img src="collage-2.jpg" alt="Helga Blue collage 2"></div>
+      <div class="art-card"><img src="collage-3.jpg" alt="Helga Blue collage 3"></div>
+      <div class="art-card"><img src="collage-4.jpg" alt="Helga Blue collage 4"></div>
+      <div class="art-card"><img src="collage-5.jpg" alt="Helga Blue collage 5"></div>
+    </div>
+  </section>
+
+  <section class="donate">
+    <h2>Support My Journey — Direct Crypto</h2>
+    <p>No Patreon, no middlemen. You can send <strong>ETH</strong>, <strong>USDT (ERC-20)</strong>, or <strong>USDC (ERC-20)</strong> directly to my wallet:</p>
+
+    <div class="wallet-box">
+      <div class="wallet-code" id="wallet">0x9703fc5F0C0274740f251F30D7Ada155d1E597ff</div>
+      <button class="btn" onclick="copyWallet()">Copy Wallet</button>
+      <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0x9703fc5F0C0274740f251F30D7Ada155d1E597ff" alt="QR wallet">
+        <span>Scan to donate</span>
+      </div>
+    </div>
+
+    <p class="warning">⚠️ Ethereum (ERC-20) network only. Sending assets on another network may result in loss of funds.</p>
+    <p>Thank you for supporting an independent artist from Russia and believing in my dream.</p>
+  </section>
+
+  <footer>
+    Helga Blue — Surreal Collage Art • Snow &amp; Pantone Blooms • 2026
+  </footer>
+</div>
+
+<script>
+  // Генерация снега
+  const snowContainer = document.getElementById('snow');
+  for (let i = 0; i < 55; i++) {
+    const flake = document.createElement('span');
+    const size = Math.random() * 5 + 2;
+    flake.style.width = size + 'px';
+    flake.style.height = size + 'px';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.opacity = Math.random() * 0.7 + 0.3;
+    flake.style.animationDuration = (Math.random() * 10 + 7) + 's';
+    flake.style.animationDelay = (Math.random() * 10) + 's';
+    snowContainer.appendChild(flake);
+  }
+
+  // Копирование адреса кошелька
+  function copyWallet() {
+    const text = document.getElementById('wallet').innerText.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      const old = btn.innerText;
+      btn.innerText = 'Copied!';
+      setTimeout(() => btn.innerText = old, 1800);
+    });
+  }
+</script>
 
 </body>
 </html>
