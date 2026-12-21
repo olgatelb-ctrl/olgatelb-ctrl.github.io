@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Helga Blue — Surreal Collage Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --cloud-dancer: #F0EEE9;
@@ -18,27 +21,31 @@
     --jasmine-green: #89C637;
     --virtual-pink: #E05A7A;
     --cosmic-sky: #B8B0D6;
+    --glass: rgba(255, 255, 255, 0.72);
   }
 
   * { box-sizing: border-box; }
 
+  html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
     padding: 0;
-    font-family: Georgia, 'Times New Roman', serif;
-    color: #1f242b;
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    color: #172230;
     background:
-      radial-gradient(circle at 12% 8%, rgba(187, 38, 73, 0.14), transparent 28%),
-      radial-gradient(circle at 88% 12%, rgba(93, 111, 209, 0.18), transparent 30%),
-      radial-gradient(circle at 18% 78%, rgba(133, 206, 209, 0.22), transparent 32%),
-      radial-gradient(circle at 82% 82%, rgba(224, 90, 122, 0.15), transparent 28%),
-      linear-gradient(160deg, #F0EEE9 0%, #e6edf4 45%, #d7e2ec 100%);
+      radial-gradient(circle at 10% 10%, rgba(187, 38, 73, 0.16), transparent 30%),
+      radial-gradient(circle at 90% 12%, rgba(93, 111, 209, 0.22), transparent 32%),
+      radial-gradient(circle at 15% 82%, rgba(133, 206, 209, 0.28), transparent 34%),
+      radial-gradient(circle at 85% 85%, rgba(224, 90, 122, 0.18), transparent 30%),
+      linear-gradient(160deg, #F0EEE9 0%, #e7eef6 48%, #d6e3ef 100%);
     line-height: 1.65;
     overflow-x: hidden;
     position: relative;
     min-height: 100vh;
   }
 
+  /* Морозные цветочные пятна Pantone */
   .blooms {
     position: fixed;
     inset: 0;
@@ -49,15 +56,22 @@
   .bloom {
     position: absolute;
     border-radius: 50%;
-    filter: blur(2px);
-    opacity: 0.55;
+    filter: blur(8px);
+    opacity: 0.5;
+    animation: floatBloom 14s ease-in-out infinite alternate;
   }
-  .bloom.b1 { width: 180px; height: 180px; background: radial-gradient(circle, #BB2649, transparent 70%); top: 8%; left: -40px; }
-  .bloom.b2 { width: 220px; height: 220px; background: radial-gradient(circle, #5D6FD1, transparent 70%); top: 32%; right: -60px; }
-  .bloom.b3 { width: 160px; height: 160px; background: radial-gradient(circle, #F4C9A4, transparent 70%); bottom: 14%; left: 6%; }
-  .bloom.b4 { width: 190px; height: 190px; background: radial-gradient(circle, #E05A7A, transparent 70%); bottom: 4%; right: 8%; }
-  .bloom.b5 { width: 120px; height: 120px; background: radial-gradient(circle, #F5DF4D, transparent 70%); top: 56%; left: 42%; opacity: 0.35; }
+  .bloom.b1 { width: 240px; height: 240px; background: radial-gradient(circle, #BB2649, transparent 70%); top: 6%; left: -60px; }
+  .bloom.b2 { width: 280px; height: 280px; background: radial-gradient(circle, #5D6FD1, transparent 70%); top: 28%; right: -80px; animation-delay: -4s; }
+  .bloom.b3 { width: 200px; height: 200px; background: radial-gradient(circle, #F4C9A4, transparent 70%); bottom: 18%; left: 4%; animation-delay: -7s; }
+  .bloom.b4 { width: 240px; height: 240px; background: radial-gradient(circle, #E05A7A, transparent 70%); bottom: 6%; right: 6%; animation-delay: -2s; }
+  .bloom.b5 { width: 180px; height: 180px; background: radial-gradient(circle, #85CED1, transparent 70%); top: 58%; left: 45%; opacity: 0.45; animation-delay: -9s; }
 
+  @keyframes floatBloom {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(18px, -22px, 0) scale(1.08); }
+  }
+
+  /* Снег */
   .snow {
     position: fixed;
     top: 0;
@@ -69,135 +83,354 @@
   }
   .snow span {
     position: absolute;
-    top: -10px;
+    top: -12px;
     background: #ffffff;
     border-radius: 50%;
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px rgba(15, 76, 129, 0.3));
+    opacity: 0.9;
+    filter: drop-shadow(0 0 5px rgba(15, 76, 129, 0.35));
     animation: fall linear infinite;
   }
   @keyframes fall {
     0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
-    100% { transform: translateY(110vh) translateX(45px) rotate(360deg); }
+    100% { transform: translateY(112vh) translateX(55px) rotate(360deg); }
   }
 
   .wrap {
-    max-width: 920px;
+    max-width: 980px;
     margin: 0 auto;
     padding: 2rem 1.2rem 4rem;
     position: relative;
     z-index: 2;
   }
 
-  .hero {
-    background: rgba(240, 238, 233, 0.86);
-    backdrop-filter: blur(10px);
-    border: 2px solid var(--classic-blue);
-    border-radius: 22px;
-    padding: 2.6rem 1.8rem;
-    text-align: center;
-    box-shadow: 0 18px 42px rgba(27, 58, 107, 0.14);
+  /* Иридисцентная переливающаяся рамка */
+  .iridescent-border {
     position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 8px;
-    background: linear-gradient(90deg,
-      var(--classic-blue),
-      var(--very-peri),
-      var(--viva-magenta),
-      var(--peach-fuzz),
-      var(--illuminating),
-      var(--aqua-splash),
-      var(--jasmine-green));
+    border-radius: 24px;
+    padding: 2px;
+    background: linear-gradient(120deg,
+      #0F4C81,
+      #5D6FD1,
+      #85CED1,
+      #F4C9A4,
+      #BB2649,
+      #F5DF4D,
+      #0F4C81);
+    background-size: 300% 300%;
+    animation: auroraShift 9s ease infinite;
+    box-shadow: 0 18px 46px rgba(15, 76, 129, 0.16);
   }
 
-  .hero h1 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 2.25rem;
-    margin: 0.2rem 0 0.7rem;
-    color: var(--classic-blue);
-    letter-spacing: 1px;
+  @keyframes auroraShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
+
+  .inner {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 2.2rem 1.8rem;
+  }
+
+  /* HERO */
+  .hero { text-align: center; }
 
   .badge {
     display: inline-block;
-    background: linear-gradient(90deg, var(--viva-magenta), var(--very-peri));
+    background: linear-gradient(90deg, var(--classic-blue), var(--very-peri), var(--viva-magenta));
     color: #fff;
-    font-family: Arial, sans-serif;
-    font-size: 0.78rem;
-    font-weight: bold;
-    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.38rem 0.95rem;
     border-radius: 999px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 6px 18px rgba(93, 111, 209, 0.35);
   }
 
-  .goal {
-    font-family: Arial, sans-serif;
-    font-size: 1.12rem;
-    font-weight: bold;
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    margin: 0.2rem 0 0.7rem;
+    color: #0b2239;
+    font-weight: 700;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    max-width: 660px;
+    margin: 0 auto 1.1rem;
+    color: #2c3a4b;
+  }
+
+  .goal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(187, 38, 73, 0.1);
+    border: 1px solid rgba(187, 38, 73, 0.35);
     color: #8E1F2D;
-    margin: 0.8rem 0;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
   }
 
-  .hero p {
-    max-width: 720px;
-    margin: 0.8rem auto 0;
-    color: #2e3640;
+  /* БЛОК ПОДДЕРЖКИ (ВЫШЕ ГАЛЕРЕИ) */
+  .support-section {
+    margin-top: 1.7rem;
   }
 
-  section {
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(8px);
-    border-radius: 18px;
+  .support-inner {
     padding: 1.8rem;
-    margin-top: 1.8rem;
-    border: 1px solid rgba(147, 149, 151, 0.4);
-    box-shadow: 0 10px 28px rgba(27, 58, 107, 0.08);
   }
 
-  h2 {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--classic-blue);
-    margin-top: 0;
-    border-bottom: 3px solid var(--peach-fuzz);
-    padding-bottom: 0.4rem;
-    display: inline-block;
-  }
-
-  /* ГАЛЕРЕЯ: крупно, друг под другом */
-  .gallery {
+  .support-header {
     display: flex;
-    flex-direction: column;
-    gap: 1.8rem;
-    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
   }
-  .art-card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 0.8rem;
-    border: 2px solid var(--ultimate-gray);
-    box-shadow: 0 10px 26px rgba(15, 76, 129, 0.12);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    cursor: zoom-in;
+
+  .support-header h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2rem;
+    margin: 0;
+    color: var(--classic-blue);
   }
-  .art-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--viva-magenta);
+
+  .support-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--viva-magenta);
   }
-  .art-card img {
-    width: 100%;
-    height: auto;
-    max-height: 85vh;
-    object-fit: contain;
+
+  .support-lead {
+    margin: 0 0 1.2rem;
+    color: #2c3a4b;
+    font-size: 1rem;
+  }
+
+  .wallet-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(240, 238, 233, 0.75);
+    border: 1px solid rgba(93, 111, 209, 0.35);
+    border-radius: 18px;
+    padding: 1.2rem;
+  }
+
+  .wallet-left {
+    flex: 1 1 320px;
+  }
+
+  .wallet-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #5b6776;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+  }
+
+  .wallet-code {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.95rem;
+    word-break: break-all;
+    background: #ffffff;
+    padding: 0.7rem 0.9rem;
     border-radius: 10px;
+    border: 1px solid rgba(15, 76, 129, 0.25);
+    color: #0d1b2a;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Переливающаяся кнопка */
+  .btn-glow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.85rem 1.5rem;
+    cursor: pointer;
+    background: linear-gradient(120deg, #0F4C81, #5D6FD1, #BB2649, #5D6FD1, #0F4C81);
+    background-size: 280% 280%;
+    animation: auroraShift 6s ease infinite;
+    box-shadow: 0 10px 28px rgba(93, 111, 209, 0.45), 0 0 0 2px rgba(255,255,255,0.6) inset;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-glow:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 34px rgba(187, 38, 73, 0.45), 0 0 22px rgba(133, 206, 209, 0.8);
+  }
+
+  .btn-glow:active {
+    transform: scale(0.98);
+  }
+
+  .qr-box {
+    text-align: center;
+    background: #ffffff;
+    padding: 0.7rem;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 76, 129, 0.2);
+    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.1);
+  }
+
+  .qr-box img {
     display: block;
-    margin: 0 auto;
+    width: 145px;
+    height: 145px;
+    border-radius: 8px;
+  }
+
+  .qr-box span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    color: #556270;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .support-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    font-size: 0.86rem;
+    color: #445365;
+  }
+
+  .network-note {
+    font-weight: 700;
+    color: var(--classic-blue);
+  }
+
+  /* About */
+  .card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: 1.9rem;
+    margin-top: 1.7rem;
+    border: 1px solid rgba(147, 149, 151, 0.35);
+    box-shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
+  }
+
+  .card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 0.7rem;
+    color: var(--classic-blue);
+  }
+
+  .card p {
+    margin: 0 0 0.85rem;
+    color: #263445;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ГАЛЕРЕЯ — КОМПАКТНЫЕ МИНИАТЮРЫ */
+  .gallery-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .gallery-header h2 {
+    margin-bottom: 0;
+  }
+
+  .gallery-hint {
+    font-size: 0.84rem;
+    color: #5b6776;
+    font-weight: 600;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .thumb-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid rgba(147, 149, 151, 0.45);
+    aspect-ratio: 4 / 5;
+    cursor: zoom-in;
+    box-shadow: 0 8px 22px rgba(15, 76, 129, 0.1);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .thumb-card:hover {
+    transform: translateY(-4px) scale(1.015);
+    border-color: var(--viva-magenta);
+    box-shadow: 0 14px 30px rgba(187, 38, 73, 0.22), 0 0 18px rgba(133, 206, 209, 0.5);
+  }
+
+  .thumb-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .thumb-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .thumb-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.6rem 0.8rem;
+    background: linear-gradient(to top, rgba(11, 34, 57, 0.75), transparent);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .thumb-card:hover .thumb-overlay {
+    opacity: 1;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 2.2rem;
+    font-size: 0.85rem;
+    color: #667382;
   }
 
   /* ЛАЙТБОКС */
@@ -205,114 +438,91 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(10, 20, 35, 0.92);
+    background: rgba(8, 18, 32, 0.94);
     z-index: 9999;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
-    cursor: zoom-out;
+    padding: 2.5rem 1rem;
   }
+
   .lightbox.active {
     display: flex;
   }
+
   .lightbox img {
-    max-width: 96vw;
-    max-height: 92vh;
+    max-width: 94vw;
+    max-height: 90vh;
     object-fit: contain;
-    border-radius: 10px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-    cursor: default;
+    border-radius: 12px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
   }
+
+  .lb-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(15, 76, 129, 0.55);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10001;
+  }
+
+  .lb-btn:hover {
+    background: var(--viva-magenta);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .lb-prev { left: 18px; }
+  .lb-next { right: 18px; }
+
   .lightbox-close {
     position: fixed;
-    top: 18px;
-    right: 26px;
+    top: 16px;
+    right: 22px;
     color: #fff;
     font-size: 2.4rem;
     line-height: 1;
     cursor: pointer;
-    font-family: Arial, sans-serif;
-    z-index: 10000;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    z-index: 10002;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
   }
 
-  .donate {
-    background: linear-gradient(145deg, rgba(240, 238, 233, 0.95), rgba(227, 237, 245, 0.95));
-    border: 2px solid var(--classic-blue);
-  }
-  .wallet-box {
-    background: #ffffff;
-    border: 2px dashed var(--very-peri);
-    border-radius: 14px;
-    padding: 1.2rem;
-    margin: 1rem 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .wallet-code {
-    font-family: Consolas, Monaco, monospace;
-    font-size: 0.95rem;
-    word-break: break-all;
-    background: #f4f1ea;
-    padding: 0.65rem 0.85rem;
-    border-radius: 8px;
-    border: 1px solid var(--ultimate-gray);
-    color: #101820;
-    flex: 1 1 280px;
-  }
-  .btn {
-    font-family: Arial, sans-serif;
-    background: var(--classic-blue);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 0.75rem 1.25rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn:hover { background: var(--viva-magenta); }
-
-  .qr {
-    text-align: center;
-    background: #fff;
-    padding: 0.6rem;
-    border-radius: 12px;
-    border: 1px solid var(--ultimate-gray);
-  }
-  .qr img {
-    display: block;
-    width: 150px;
-    height: 150px;
-  }
-  .qr span {
-    font-family: Arial, sans-serif;
-    font-size: 0.7rem;
-    color: #555;
-  }
-
-  .note {
-    font-family: Arial, sans-serif;
-    font-size: 0.88rem;
-    color: var(--classic-blue);
-    font-weight: bold;
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 2rem;
+  .lb-counter {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #dce7f3;
     font-size: 0.85rem;
-    color: #6c737a;
-    font-family: Arial, sans-serif;
+    letter-spacing: 1.2px;
+    background: rgba(15, 76, 129, 0.6);
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
   }
 
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 1.65rem; }
-    .wallet-box { flex-direction: column; align-items: stretch; }
-    .qr { margin: 0 auto; }
+  @media (max-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    .inner, .support-inner, .card {
+      padding: 1.35rem 1.1rem;
+    }
+    .qr-box {
+      margin: 0 auto;
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
   }
 </style>
 </head>
@@ -330,73 +540,121 @@
 
 <div class="wrap">
 
-  <header class="hero">
-    <span class="badge">Helga Blue • Surreal Collage Art</span>
-    <h1>Helga Blue</h1>
-    <div class="goal">Help Me Buy My Own Two-Room Apartment: A $100,000 Journey</div>
-    <p>
-      I’m Helga Blue, a collage artist exploring the intersection of finance, crypto, AI, pop culture, and surreal desire. Every piece I create is a step toward my own calm home.
-    </p>
-  </header>
-
-  <section>
-    <h2>About Me &amp; My Dream</h2>
-    <p>
-      I’m Helga Blue. I create surreal collages, study crypto and neural networks, and genuinely love communicating with people. Every day I try to grow and develop — learning, exchanging ideas, and turning my inner feelings into art.
-    </p>
-    <p>
-      Some might say my dream is banal, but for me it is a conscious, deeply sincere desire from within: <strong>I want to save $100,000 to buy my own two-room apartment</strong>. I deeply crave having my own home — a calm place where I can finally create and get inspired without constant nerves or anxiety, travel, simply read a book, and live in peace.
-    </p>
-    <p>
-      Right now I’m doing everything I can to move toward this goal. If you enjoy my collages or connect with my journey, your direct support brings me one step closer to that quiet, safe space.
-    </p>
-  </section>
-
-  <section>
-    <h2>Selected Works</h2>
-    <p>Surreal collages blending vintage imagery, crypto and finance symbols, and vivid floral color against cold winter tones. Click any image to view it full screen.</p>
-    <div class="gallery">
-      <div class="art-card"><img src="collage-1.png" alt="Helga Blue collage 1" onclick="openLightbox(this.src)"></div>
-      <div class="art-card"><img src="collage-2.png" alt="Helga Blue collage 2" onclick="openLightbox(this.src)"></div>
-      <div class="art-card"><img src="collage-3.png" alt="Helga Blue collage 3" onclick="openLightbox(this.src)"></div>
-      <div class="art-card"><img src="collage-4.png" alt="Helga Blue collage 4" onclick="openLightbox(this.src)"></div>
-      <div class="art-card"><img src="collage-5.png" alt="Helga Blue collage 5" onclick="openLightbox(this.src)"></div>
-      <div class="art-card"><img src="collage-6.png" alt="Helga Blue collage 6" onclick="openLightbox(this.src)"></div>
-    </div>
-  </section>
-
-  <section class="donate">
-    <h2>Support My Journey</h2>
-    <p>You can send <strong>ETH</strong>, <strong>USDT (ERC-20)</strong>, or <strong>USDC (ERC-20)</strong> directly to my wallet:</p>
-
-    <div class="wallet-box">
-      <div class="wallet-code" id="wallet">0x9703fc5F0C0274740f251F30D7Ada155d1E597ff</div>
-      <button class="btn" onclick="copyWallet()">Copy Wallet</button>
-      <div class="qr">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0x9703fc5F0C0274740f251F30D7Ada155d1E597ff" alt="QR wallet">
-        <span>Scan to donate</span>
+  <!-- HERO -->
+  <header class="iridescent-border hero">
+    <div class="inner">
+      <span class="badge">Helga Blue • Surreal Collage Art</span>
+      <h1>Dreaming of a Quiet Home in a Loud World</h1>
+      <p class="hero-sub">
+        I’m Helga Blue — collage artist, explorer of crypto &amp; AI, and a person who truly loves connecting with people. Every surreal piece I create is a step toward my own two-room apartment and a calm space to create without anxiety.
+      </p>
+      <div class="goal-pill">
+        ✦ Saving $100,000 for my own two-room home
       </div>
     </div>
+  </header>
 
-    <p class="note">Network: Ethereum (ERC-20)</p>
-    <p>Thank you for being here and believing in my dream.</p>
+  <!-- SUPPORT BLOCK MOVED UP -->
+  <section class="support-section iridescent-border" id="support">
+    <div class="inner support-inner">
+      <div class="support-header">
+        <h2>Support the Journey</h2>
+        <span class="support-tag">Direct • Transparent</span>
+      </div>
+
+      <p class="support-lead">
+        Some might call it a banal dream — but wanting my own quiet corner, where I can create, travel, read, and breathe without constant nerves, is the most sincere desire I have. If my art resonates with you, any direct support brings me closer to that safe, calm home.
+      </p>
+
+      <div class="wallet-grid">
+        <div class="wallet-left">
+          <div class="wallet-label">ETH / USDT (ERC-20) / USDC (ERC-20) Wallet</div>
+          <div class="wallet-code" id="wallet">0x9703fc5F0C0274740f251F30D7Ada155d1E597ff</div>
+          <button class="btn-glow" id="copyBtn" onclick="copyWallet()">
+            ✨ Copy Wallet Address
+          </button>
+        </div>
+
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=0x9703fc5F0C0274740f251F30D7Ada155d1E597ff" alt="QR wallet">
+          <span>Scan to support</span>
+        </div>
+      </div>
+
+      <div class="support-foot">
+        <span class="network-note">Network: Ethereum (ERC-20)</span>
+        <span>Thank you for believing in my dream — every bit matters.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="card">
+    <h2>About Me &amp; My Dream</h2>
+    <p>
+      I’m Helga Blue. I create surreal collages, study crypto and neural networks, and genuinely love communicating with people. Every day I try to grow and develop — learning, exchanging ideas, and turning inner feelings into visual art.
+    </p>
+    <p>
+      My goal is deeply personal: <strong>I want to save $100,000 to buy my own two-room apartment</strong>. I deeply crave a home of my own — a place where I can finally travel, simply read a book, create, and get inspired calmly, without constant nerves or anxiety.
+    </p>
+    <p>
+      Right now I’m doing everything I can to move toward this goal. If you enjoy my collages or connect with my journey, your support gives me strength to keep creating and building that quiet, safe space.
+    </p>
+  </section>
+
+  <!-- COMPACT THUMBNAIL GALLERY -->
+  <section class="card">
+    <div class="gallery-header">
+      <h2>Selected Works</h2>
+      <span class="gallery-hint">Click any thumbnail to expand full screen</span>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="thumb-card" onclick="openLightbox(0)">
+        <img src="collage-1.png" alt="Helga Blue collage 1">
+        <div class="thumb-overlay">View full artwork</div>
+      </div>
+      <div class="thumb-card" onclick="openLightbox(1)">
+        <img src="collage-2.png" alt="Helga Blue collage 2">
+        <div class="thumb-overlay">View full artwork</div>
+      </div>
+      <div class="thumb-card" onclick="openLightbox(2)">
+        <img src="collage-3.png" alt="Helga Blue collage 3">
+        <div class="thumb-overlay">View full artwork</div>
+      </div>
+      <div class="thumb-card" onclick="openLightbox(3)">
+        <img src="collage-4.png" alt="Helga Blue collage 4">
+        <div class="thumb-overlay">View full artwork</div>
+      </div>
+      <div class="thumb-card" onclick="openLightbox(4)">
+        <img src="collage-5.png" alt="Helga Blue collage 5">
+        <div class="thumb-overlay">View full artwork</div>
+      </div>
+      <div class="thumb-card" onclick="openLightbox(5)">
+        <img src="collage-6.png" alt="Helga Blue collage 6">
+        <div class="thumb-overlay">View full artwork</div>
+      </div>
+    </div>
   </section>
 
   <footer>
-    Helga Blue — Surreal Collage Art
+    Helga Blue — Surreal Collage Art • Frost &amp; Pantone Blooms
   </footer>
 </div>
 
-<!-- Полноэкранный просмотр картинки -->
+<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
   <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+  <button class="lb-btn lb-prev" onclick="prevImage(event)" aria-label="Previous">&#8249;</button>
   <img id="lightbox-img" src="" alt="Expanded collage" onclick="event.stopPropagation()">
+  <button class="lb-btn lb-next" onclick="nextImage(event)" aria-label="Next">&#8250;</button>
+  <div class="lb-counter" id="lb-counter">1 / 6</div>
 </div>
 
 <script>
   // Снег
   const snowContainer = document.getElementById('snow');
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < 60; i++) {
     const flake = document.createElement('span');
     const size = Math.random() * 5 + 2;
     flake.style.width = size + 'px';
@@ -411,30 +669,61 @@
   // Копирование кошелька
   function copyWallet() {
     const text = document.getElementById('wallet').innerText.trim();
+    const btn = document.getElementById('copyBtn');
     navigator.clipboard.writeText(text).then(() => {
-      const btn = event.target;
       const old = btn.innerText;
-      btn.innerText = 'Copied!';
+      btn.innerText = '✓ Copied to clipboard!';
       setTimeout(() => btn.innerText = old, 1800);
     });
   }
 
-  // Лайтбокс
-  function openLightbox(src) {
-    const lb = document.getElementById('lightbox');
-    const img = document.getElementById('lightbox-img');
-    img.src = src;
-    lb.classList.add('active');
+  // Галерея и лайтбокс
+  const images = [
+    'collage-1.png',
+    'collage-2.png',
+    'collage-3.png',
+    'collage-4.png',
+    'collage-5.png',
+    'collage-6.png'
+  ];
+  let currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
     document.body.style.overflow = 'hidden';
   }
+
+  function updateLightbox() {
+    document.getElementById('lightbox-img').src = images[currentIndex];
+    document.getElementById('lb-counter').innerText = (currentIndex + 1) + ' / ' + images.length;
+  }
+
+  function nextImage(e) {
+    if (e) e.stopPropagation();
+    currentIndex = (currentIndex + 1) % images.length;
+    updateLightbox();
+  }
+
+  function prevImage(e) {
+    if (e) e.stopPropagation();
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    updateLightbox();
+  }
+
   function closeLightbox(e) {
     if (e) e.stopPropagation();
-    const lb = document.getElementById('lightbox');
-    lb.classList.remove('active');
+    document.getElementById('lightbox').classList.remove('active');
     document.body.style.overflow = '';
   }
+
   document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('active')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') nextImage();
+    if (e.key === 'ArrowLeft') prevImage();
   });
 </script>
 
